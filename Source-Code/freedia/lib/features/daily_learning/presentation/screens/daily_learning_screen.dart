@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../app/theme/app_colors.dart';
+import '../../../../core/services/bookmark_service.dart';
+import '../../../../shared/widgets/bookmark_button.dart';
 import '../../../../shared/widgets/rounded_card.dart';
 import '../../../../shared/widgets/section_header.dart';
 import '../../data/daily_learning_data.dart';
@@ -70,6 +72,19 @@ class _DailyLearningScreenState extends State<DailyLearningScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Daily Learning'),
+        actions: [
+          BookmarkButton(
+            item: SavedItem(
+              id: 'daily_${activeItem.articleRef}',
+              type: SavedItemType.info,
+              title: activeItem.title,
+              badge: activeItem.articleRef,
+              summary: activeItem.summary,
+              route: '/daily-learning',
+              icon: activeItem.icon,
+            ),
+          ),
+        ],
       ),
       body: SafeArea(
         child: ListView(

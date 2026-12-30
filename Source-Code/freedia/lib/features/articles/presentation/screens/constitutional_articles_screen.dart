@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../app/theme/app_colors.dart';
+import '../../../../core/services/bookmark_service.dart';
+import '../../../../shared/widgets/bookmark_button.dart';
 import '../../../../shared/widgets/rounded_card.dart';
 import '../../data/constitutional_articles_data.dart';
 
@@ -221,6 +223,19 @@ class _ArticleCard extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                     color: AppColors.textSecondary,
                   ),
+                ),
+              ),
+              const Spacer(),
+              BookmarkButton(
+                size: 20,
+                item: SavedItem(
+                  id: 'article_${article.code}',
+                  type: SavedItemType.article,
+                  title: article.title,
+                  badge: article.code,
+                  summary: article.shortExplanation,
+                  route: '/articles',
+                  icon: Icons.menu_book_outlined,
                 ),
               ),
             ],

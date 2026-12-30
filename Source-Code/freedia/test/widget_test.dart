@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:freedia/app/app.dart';
 import 'package:freedia/core/constants/app_constants.dart';
+import 'package:freedia/core/services/bookmark_service.dart';
 import 'package:freedia/features/articles/presentation/screens/constitutional_articles_screen.dart';
 import 'package:freedia/features/daily_learning/presentation/screens/daily_learning_screen.dart';
 import 'package:freedia/features/duties/presentation/screens/fundamental_duties_screen.dart';
@@ -13,6 +14,7 @@ import 'package:freedia/features/rights/presentation/screens/right_against_explo
 import 'package:freedia/features/rights/presentation/screens/right_to_equality_screen.dart';
 import 'package:freedia/features/rights/presentation/screens/right_to_freedom_screen.dart';
 import 'package:freedia/features/rights/presentation/screens/right_to_religion_screen.dart';
+import 'package:freedia/features/saved/presentation/screens/saved_items_screen.dart';
 import 'package:freedia/features/search/presentation/screens/global_search_screen.dart';
 import 'package:freedia/shared/widgets/freedia_logo.dart';
 import 'package:material_ui/material_ui.dart';
@@ -286,6 +288,40 @@ void main() {
       expect(find.text('2'), findsOneWidget);
       expect(find.text('Percentage'), findsOneWidget);
       expect(find.text('80%'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'BookmarkService saves, displays, and removes items in SavedItemsScreen',
+    (WidgetTester tester) async {
+      BookmarkService.instance.clearAll();
+
+      await tester.pumpWidget(
+        const MaterialApp(home: SavedItemsScreen()),
+      );
+
+      expect(find.text('No saved items yet'), findsOneWidget);
+
+      BookmarkService.instance.toggle(
+        const SavedItem(
+          id: 'article_Art. 14',
+          type: SavedItemType.article,
+          title: 'Equality Before Law',
+          badge: 'Art. 14',
+          summary: 'Every person is equal before the law.',
+          route: '/articles',
+          icon: Icons.balance_rounded,
+        ),
+      );
+      await tester.pump();
+
+      expect(find.text('Equality Before Law'), findsOneWidget);
+      expect(find.text('Art. 14'), findsOneWidget);
+
+      await tester.tap(find.byIcon(Icons.bookmark_remove_outlined));
+      await tester.pump();
+
+      expect(find.text('No saved items yet'), findsOneWidget);
     },
   );
 }

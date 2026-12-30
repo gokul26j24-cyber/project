@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../app/theme/app_colors.dart';
+import '../../../../core/services/bookmark_service.dart';
+import '../../../../shared/widgets/bookmark_button.dart';
 import '../../../../shared/widgets/rounded_card.dart';
 import '../../data/fundamental_rights_data.dart';
 
@@ -80,6 +82,26 @@ class FundamentalRightDetailCard extends StatelessWidget {
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
                   color: AppColors.textMuted,
+                ),
+              ),
+              BookmarkButton(
+                size: 20,
+                item: SavedItem(
+                  id: 'right_${right.number}',
+                  type: SavedItemType.right,
+                  title: right.title,
+                  badge: right.articles,
+                  summary: right.shortDescription,
+                  route: switch (right.number) {
+                    '01' => '/rights/equality',
+                    '02' => '/rights/freedom',
+                    '03' => '/rights/exploitation',
+                    '04' => '/rights/religion',
+                    '05' => '/rights/cultural-educational',
+                    '06' => '/rights/remedies',
+                    _ => '/rights-dashboard',
+                  },
+                  icon: right.icon,
                 ),
               ),
             ],

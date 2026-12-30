@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../app/theme/app_colors.dart';
+import '../../../../core/services/bookmark_service.dart';
+import '../../../../shared/widgets/bookmark_button.dart';
 import '../../../../shared/widgets/rounded_card.dart';
 import '../../data/right_to_equality_data.dart';
 
@@ -65,6 +67,18 @@ class ArticleLessonCard extends StatelessWidget {
                       style: textTheme.titleMedium?.copyWith(fontSize: 17),
                     ),
                   ],
+                ),
+              ),
+              BookmarkButton(
+                size: 20,
+                item: SavedItem(
+                  id: 'lesson_${lesson.articleCode}',
+                  type: SavedItemType.info,
+                  title: lesson.title,
+                  badge: lesson.articleCode,
+                  summary: lesson.simpleDefinition,
+                  route: '/articles',
+                  icon: lesson.icon,
                 ),
               ),
             ],

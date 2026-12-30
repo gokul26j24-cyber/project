@@ -6,6 +6,7 @@ import '../../../../core/constants/app_constants.dart';
 import '../../../../shared/widgets/rounded_card.dart';
 import '../../../../shared/widgets/section_header.dart';
 import '../../../rights/presentation/screens/fundamental_rights_dashboard.dart';
+import '../../../saved/presentation/screens/saved_items_screen.dart';
 import '../../data/home_sample_data.dart';
 import '../widgets/daily_fact_card.dart';
 import '../widgets/quick_nav_tile.dart';
@@ -43,11 +44,7 @@ class _HomeScreenState extends State<HomeScreen> {
         },
       ),
       const FundamentalRightsDashboard(embedded: true),
-      const _PlaceholderTab(
-        icon: Icons.bookmark_border_rounded,
-        title: 'Saved',
-        description: 'Quickly access your bookmarked rights and articles.',
-      ),
+      const SavedItemsScreen(embedded: true),
       const _PlaceholderTab(
         icon: Icons.person_outline_rounded,
         title: 'Profile',
@@ -271,6 +268,8 @@ class _DashboardTabState extends State<_DashboardTab> {
                     Navigator.of(context).pushNamed(AppRoutes.articles);
                   } else if (item.title == 'Quiz & Learn') {
                     Navigator.of(context).pushNamed(AppRoutes.quiz);
+                  } else if (item.title == 'Saved Rights') {
+                    Navigator.of(context).pushNamed(AppRoutes.savedItems);
                   } else {
                     widget.onAction('Opening ${item.title}');
                   }
