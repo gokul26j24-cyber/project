@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:freedia/app/app.dart';
 import 'package:freedia/core/constants/app_constants.dart';
+import 'package:freedia/features/rights/presentation/screens/cultural_educational_screen.dart';
 import 'package:freedia/features/rights/presentation/screens/fundamental_rights_dashboard.dart';
 import 'package:freedia/features/rights/presentation/screens/right_against_exploitation_screen.dart';
 import 'package:freedia/features/rights/presentation/screens/right_to_equality_screen.dart';
@@ -120,6 +121,30 @@ void main() {
 
       expect(find.text('No Forced Tax for Religion'), findsOneWidget);
       expect(find.text('Freedom of Conscience & Practice'), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'CulturalEducationalScreen shows Articles 29-30 and chip filtering',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(home: CulturalEducationalScreen()),
+      );
+
+      expect(find.text('Articles 29–30'), findsOneWidget);
+      expect(
+        find.text('Protection of Language, Script & Culture'),
+        findsOneWidget,
+      );
+
+      await tester.tap(find.text('Article 30'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Rights of Minorities for Education'), findsOneWidget);
+      expect(
+        find.text('Protection of Language, Script & Culture'),
+        findsNothing,
+      );
     },
   );
 }

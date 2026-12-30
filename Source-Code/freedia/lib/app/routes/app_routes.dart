@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../features/home/presentation/screens/home_screen.dart';
+import '../../features/rights/presentation/screens/cultural_educational_screen.dart';
 import '../../features/rights/presentation/screens/fundamental_rights_dashboard.dart';
 import '../../features/rights/presentation/screens/right_against_exploitation_screen.dart';
 import '../../features/rights/presentation/screens/right_to_equality_screen.dart';
@@ -18,6 +19,7 @@ abstract final class AppRoutes {
   static const String rightToFreedom = '/rights/freedom';
   static const String rightAgainstExploitation = '/rights/exploitation';
   static const String rightToReligion = '/rights/religion';
+  static const String culturalEducational = '/rights/cultural-educational';
 
   static Map<String, WidgetBuilder> get routes => {
         splash: (_) => const SplashScreen(),
@@ -28,5 +30,6 @@ abstract final class AppRoutes {
         rightToFreedom: (_) => const RightToFreedomScreen(),
         rightAgainstExploitation: (_) => const RightAgainstExploitationScreen(),
         rightToReligion: (_) => const RightToReligionScreen(),
+        culturalEducational: (_) => const CulturalEducationalScreen(),
       };
 }

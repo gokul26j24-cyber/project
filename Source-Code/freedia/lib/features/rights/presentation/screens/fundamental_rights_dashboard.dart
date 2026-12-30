@@ -217,6 +217,9 @@ class FundamentalRightsDashboard extends StatelessWidget {
                       .pushNamed(AppRoutes.rightAgainstExploitation);
                 } else if (right.number == '04') {
                   Navigator.of(context).pushNamed(AppRoutes.rightToReligion);
+                } else if (right.number == '05') {
+                  Navigator.of(context)
+                      .pushNamed(AppRoutes.culturalEducational);
                 } else {
                   _showDetails(context, right);
                 }
