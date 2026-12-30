@@ -300,7 +300,9 @@ class _QuizScreenState extends State<QuizScreen> {
   Widget _buildResults(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final total = QuizData.questions.length;
-    final percent = ((_score / total) * 100).round();
+    final correct = _score;
+    final wrong = total - _score;
+    final percent = ((correct / total) * 100).round();
 
     final String message;
     if (percent >= 80) {
@@ -311,11 +313,11 @@ class _QuizScreenState extends State<QuizScreen> {
       message = 'Nice start! Explore the learning pages and try again.';
     }
 
-    return Padding(
+    return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
       child: Center(
         child: RoundedCard(
-          padding: const EdgeInsets.all(28),
+          padding: const EdgeInsets.all(24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -332,22 +334,75 @@ class _QuizScreenState extends State<QuizScreen> {
                   color: AppColors.primary,
                 ),
               ),
-              const SizedBox(height: 18),
-              Text('Quiz Complete!', style: textTheme.headlineMedium),
-              const SizedBox(height: 8),
-              Text(
-                '$_score / $total ($percent%)',
-                style: const TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.primary,
-                ),
-              ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 16),
+              Text('Quiz Results', style: textTheme.headlineMedium),
+              const SizedBox(height: 6),
               Text(
                 message,
                 style: textTheme.bodyMedium?.copyWith(height: 1.45),
                 textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 20),
+
+              // Percentage ring / bar summary
+              ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: LinearProgressIndicator(
+                  value: correct / total,
+                  minHeight: 10,
+                  backgroundColor: AppColors.border,
+                  color: AppColors.primary,
+                ),
+              ),
+              const SizedBox(height: 18),
+
+              // 2x2 Results stats grid
+              Row(
+                children: [
+                  Expanded(
+                    child: _ResultStatCard(
+                      label: 'Total Score',
+                      value: '$correct / $total',
+                      icon: Icons.stars_rounded,
+                      color: AppColors.primary,
+                      background: AppColors.primarySurface,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: _ResultStatCard(
+                      label: 'Percentage',
+                      value: '$percent%',
+                      icon: Icons.percent_rounded,
+                      color: AppColors.primaryDark,
+                      background: AppColors.primarySurface,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  Expanded(
+                    child: _ResultStatCard(
+                      label: 'Correct',
+                      value: '$correct',
+                      icon: Icons.check_circle_rounded,
+                      color: AppColors.success,
+                      background: AppColors.successSurface,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: _ResultStatCard(
+                      label: 'Wrong',
+                      value: '$wrong',
+                      icon: Icons.cancel_rounded,
+                      color: _errorColor,
+                      background: _errorSurface,
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 24),
               FilledButton(
@@ -376,6 +431,56 @@ class _QuizScreenState extends State<QuizScreen> {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _ResultStatCard extends StatelessWidget {
+  const _ResultStatCard({
+    required this.label,
+    required this.value,
+    required this.icon,
+    required this.color,
+    required this.background,
+  });
+
+  final String label;
+  final String value;
+  final IconData icon;
+  final Color color;
+  final Color background;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        children: [
+          Icon(icon, color: color, size: 22),
+          const SizedBox(height: 6),
+          Text(
+            value,
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w800,
+              color: color,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: AppColors.textSecondary,
+            ),
+          ),
+        ],
       ),
     );
   }

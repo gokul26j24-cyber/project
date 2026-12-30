@@ -4,6 +4,7 @@ import 'package:freedia/core/constants/app_constants.dart';
 import 'package:freedia/features/articles/presentation/screens/constitutional_articles_screen.dart';
 import 'package:freedia/features/daily_learning/presentation/screens/daily_learning_screen.dart';
 import 'package:freedia/features/duties/presentation/screens/fundamental_duties_screen.dart';
+import 'package:freedia/features/quiz/data/quiz_data.dart';
 import 'package:freedia/features/quiz/presentation/screens/quiz_screen.dart';
 import 'package:freedia/features/rights/presentation/screens/constitutional_remedies_screen.dart';
 import 'package:freedia/features/rights/presentation/screens/cultural_educational_screen.dart';
@@ -252,6 +253,39 @@ void main() {
       await tester.pump();
 
       expect(find.text('Question 2 of 10'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'QuizScreen results show total score, correct, wrong, and percentage',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(home: QuizScreen()),
+      );
+
+      for (int i = 0; i < QuizData.questions.length; i++) {
+        final q = QuizData.questions[i];
+        // Answer first 8 right, last 2 wrong
+        final tapIndex = i < 8 ? q.correctIndex : (q.correctIndex + 1) % 4;
+        await tester.tap(find.text(q.options[tapIndex]));
+        await tester.pump();
+
+        final nextLabel =
+            i + 1 >= QuizData.questions.length ? 'View Results' : 'Next Question';
+        await tester.scrollUntilVisible(find.text(nextLabel), 200);
+        await tester.tap(find.text(nextLabel));
+        await tester.pump();
+      }
+
+      expect(find.text('Quiz Results'), findsOneWidget);
+      expect(find.text('Total Score'), findsOneWidget);
+      expect(find.text('8 / 10'), findsOneWidget);
+      expect(find.text('Correct'), findsOneWidget);
+      expect(find.text('8'), findsOneWidget);
+      expect(find.text('Wrong'), findsOneWidget);
+      expect(find.text('2'), findsOneWidget);
+      expect(find.text('Percentage'), findsOneWidget);
+      expect(find.text('80%'), findsOneWidget);
     },
   );
 }
