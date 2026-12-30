@@ -269,6 +269,8 @@ class _DashboardTabState extends State<_DashboardTab> {
                         .pushNamed(AppRoutes.fundamentalDuties);
                   } else if (item.title == 'All Articles') {
                     Navigator.of(context).pushNamed(AppRoutes.articles);
+                  } else if (item.title == 'Quiz & Learn') {
+                    Navigator.of(context).pushNamed(AppRoutes.quiz);
                   } else {
                     widget.onAction('Opening ${item.title}');
                   }

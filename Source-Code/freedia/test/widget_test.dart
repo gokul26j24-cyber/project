@@ -4,6 +4,7 @@ import 'package:freedia/core/constants/app_constants.dart';
 import 'package:freedia/features/articles/presentation/screens/constitutional_articles_screen.dart';
 import 'package:freedia/features/daily_learning/presentation/screens/daily_learning_screen.dart';
 import 'package:freedia/features/duties/presentation/screens/fundamental_duties_screen.dart';
+import 'package:freedia/features/quiz/presentation/screens/quiz_screen.dart';
 import 'package:freedia/features/rights/presentation/screens/constitutional_remedies_screen.dart';
 import 'package:freedia/features/rights/presentation/screens/cultural_educational_screen.dart';
 import 'package:freedia/features/rights/presentation/screens/fundamental_rights_dashboard.dart';
@@ -224,6 +225,33 @@ void main() {
       await tester.tap(find.text('Mark as Learned'));
       await tester.pump();
       expect(find.text('Learned'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'QuizScreen accepts answers, shows explanation, and advances',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(home: QuizScreen()),
+      );
+
+      expect(find.text('Question 1 of 10'), findsOneWidget);
+      expect(find.text('Score: 0'), findsOneWidget);
+
+      await tester.tap(find.text('Article 14'));
+      await tester.pump();
+
+      expect(find.text('Score: 1'), findsOneWidget);
+      expect(find.textContaining('Correct!'), findsOneWidget);
+
+      await tester.scrollUntilVisible(
+        find.text('Next Question'),
+        200,
+      );
+      await tester.tap(find.text('Next Question'));
+      await tester.pump();
+
+      expect(find.text('Question 2 of 10'), findsOneWidget);
     },
   );
 }

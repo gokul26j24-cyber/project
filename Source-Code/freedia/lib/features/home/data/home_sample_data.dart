@@ -121,9 +121,9 @@ abstract final class HomeSampleData {
       icon: Icons.menu_book_outlined,
     ),
     QuickNavItem(
-      title: 'Legal Help',
-      subtitle: 'Helplines & emergency contacts',
-      icon: Icons.support_agent_outlined,
+      title: 'Quiz & Learn',
+      subtitle: 'Test your knowledge in minutes',
+      icon: Icons.quiz_outlined,
     ),
     QuickNavItem(
       title: 'Saved Rights',
