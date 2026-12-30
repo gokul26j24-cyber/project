@@ -5,6 +5,7 @@ import 'package:freedia/features/rights/presentation/screens/fundamental_rights_
 import 'package:freedia/features/rights/presentation/screens/right_against_exploitation_screen.dart';
 import 'package:freedia/features/rights/presentation/screens/right_to_equality_screen.dart';
 import 'package:freedia/features/rights/presentation/screens/right_to_freedom_screen.dart';
+import 'package:freedia/features/rights/presentation/screens/right_to_religion_screen.dart';
 import 'package:freedia/shared/widgets/freedia_logo.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -101,6 +102,24 @@ void main() {
         find.text('Ban on Human Trafficking & Forced Labour'),
         findsNothing,
       );
+    },
+  );
+
+  testWidgets(
+    'RightToReligionScreen shows Articles 25-28 and chip filtering',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(home: RightToReligionScreen()),
+      );
+
+      expect(find.text('Articles 25–28'), findsOneWidget);
+      expect(find.text('Freedom of Conscience & Practice'), findsOneWidget);
+
+      await tester.tap(find.text('Article 27'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('No Forced Tax for Religion'), findsOneWidget);
+      expect(find.text('Freedom of Conscience & Practice'), findsNothing);
     },
   );
 }

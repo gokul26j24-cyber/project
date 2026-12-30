@@ -5,6 +5,7 @@ import '../../features/rights/presentation/screens/fundamental_rights_dashboard.
 import '../../features/rights/presentation/screens/right_against_exploitation_screen.dart';
 import '../../features/rights/presentation/screens/right_to_equality_screen.dart';
 import '../../features/rights/presentation/screens/right_to_freedom_screen.dart';
+import '../../features/rights/presentation/screens/right_to_religion_screen.dart';
 import '../../features/splash/presentation/screens/splash_screen.dart';
 import '../../features/welcome/presentation/screens/welcome_screen.dart';
 
@@ -16,6 +17,7 @@ abstract final class AppRoutes {
   static const String rightToEquality = '/rights/equality';
   static const String rightToFreedom = '/rights/freedom';
   static const String rightAgainstExploitation = '/rights/exploitation';
+  static const String rightToReligion = '/rights/religion';
 
   static Map<String, WidgetBuilder> get routes => {
         splash: (_) => const SplashScreen(),
@@ -25,5 +27,6 @@ abstract final class AppRoutes {
         rightToEquality: (_) => const RightToEqualityScreen(),
         rightToFreedom: (_) => const RightToFreedomScreen(),
         rightAgainstExploitation: (_) => const RightAgainstExploitationScreen(),
+        rightToReligion: (_) => const RightToReligionScreen(),
       };
 }
