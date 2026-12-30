@@ -300,7 +300,7 @@ class _DashboardTabState extends State<_DashboardTab> {
                     Navigator.of(context)
                         .pushNamed(AppRoutes.fundamentalDuties);
                   } else if (item.title == 'All Articles') {
-                    widget.onOpenRightsDashboard();
+                    Navigator.of(context).pushNamed(AppRoutes.articles);
                   } else {
                     widget.onAction('Opening ${item.title}');
                   }

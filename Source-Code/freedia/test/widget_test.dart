@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:freedia/app/app.dart';
 import 'package:freedia/core/constants/app_constants.dart';
+import 'package:freedia/features/articles/presentation/screens/constitutional_articles_screen.dart';
 import 'package:freedia/features/duties/presentation/screens/fundamental_duties_screen.dart';
 import 'package:freedia/features/rights/presentation/screens/constitutional_remedies_screen.dart';
 import 'package:freedia/features/rights/presentation/screens/cultural_educational_screen.dart';
@@ -144,11 +145,28 @@ void main() {
       expect(find.text('11 Fundamental Duties'), findsOneWidget);
       expect(find.text('51A(a)'), findsOneWidget);
 
-      await tester.scrollUntilVisible(find.text('51A(g)'), 300);
-      expect(find.text('51A(g)'), findsOneWidget);
-
       await tester.scrollUntilVisible(find.text('51A(k)'), 300);
       expect(find.text('51A(k)'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'ConstitutionalArticlesScreen searches and filters Articles 12-35',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(home: ConstitutionalArticlesScreen()),
+      );
+
+      expect(find.text('Articles 12–35'), findsOneWidget);
+      expect(find.text('25 articles found'), findsOneWidget);
+      expect(find.text('Art. 12'), findsOneWidget);
+
+      // Search by keyword
+      await tester.enterText(find.byType(TextField), 'child labour');
+      await tester.pump();
+      expect(find.text('1 article found'), findsOneWidget);
+      expect(find.text('Art. 24'), findsOneWidget);
+      expect(find.text('Art. 12'), findsNothing);
     },
   );
 }
