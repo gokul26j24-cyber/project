@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:freedia/app/app.dart';
 import 'package:freedia/core/constants/app_constants.dart';
 import 'package:freedia/features/articles/presentation/screens/constitutional_articles_screen.dart';
+import 'package:freedia/features/daily_learning/presentation/screens/daily_learning_screen.dart';
 import 'package:freedia/features/duties/presentation/screens/fundamental_duties_screen.dart';
 import 'package:freedia/features/rights/presentation/screens/constitutional_remedies_screen.dart';
 import 'package:freedia/features/rights/presentation/screens/cultural_educational_screen.dart';
@@ -204,6 +205,25 @@ void main() {
       await tester.tap(find.text('Article').first);
       await tester.pump();
       expect(find.text('Equality Before Law'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'DailyLearningScreen displays daily concept and marks as learned',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: DailyLearningScreen(date: DateTime(2026, 12, 30)),
+        ),
+      );
+
+      expect(find.text('Daily Learning'), findsOneWidget);
+      expect(find.textContaining('Today • 30 Dec 2026'), findsOneWidget);
+      expect(find.text('Mark as Learned'), findsOneWidget);
+
+      await tester.tap(find.text('Mark as Learned'));
+      await tester.pump();
+      expect(find.text('Learned'), findsOneWidget);
     },
   );
 }

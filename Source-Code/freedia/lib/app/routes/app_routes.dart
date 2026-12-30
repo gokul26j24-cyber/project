@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../features/articles/presentation/screens/constitutional_articles_screen.dart';
+import '../../features/daily_learning/presentation/screens/daily_learning_screen.dart';
 import '../../features/duties/presentation/screens/fundamental_duties_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/rights/presentation/screens/constitutional_remedies_screen.dart';
@@ -28,6 +29,7 @@ abstract final class AppRoutes {
   static const String fundamentalDuties = '/duties';
   static const String articles = '/articles';
   static const String search = '/search';
+  static const String dailyLearning = '/daily-learning';
 
   static Map<String, WidgetBuilder> get routes => {
         splash: (_) => const SplashScreen(),
@@ -43,5 +45,6 @@ abstract final class AppRoutes {
         fundamentalDuties: (_) => const FundamentalDutiesScreen(),
         articles: (_) => const ConstitutionalArticlesScreen(),
         search: (_) => const GlobalSearchScreen(),
+        dailyLearning: (_) => const DailyLearningScreen(),
       };
 }

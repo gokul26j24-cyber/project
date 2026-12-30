@@ -190,12 +190,16 @@ class _DashboardTabState extends State<_DashboardTab> {
           ),
           const SizedBox(height: 20),
 
-          // Daily Facts card
-          DailyFactCard(
-            fact: HomeSampleData.dailyFacts[_factIndex],
-            index: _factIndex,
-            total: HomeSampleData.dailyFacts.length,
-            onNext: _nextFact,
+          // Daily Facts card (tap to open full Daily Learning page)
+          GestureDetector(
+            onTap: () =>
+                Navigator.of(context).pushNamed(AppRoutes.dailyLearning),
+            child: DailyFactCard(
+              fact: HomeSampleData.dailyFacts[_factIndex],
+              index: _factIndex,
+              total: HomeSampleData.dailyFacts.length,
+              onNext: _nextFact,
+            ),
           ),
           const SizedBox(height: 26),
 
