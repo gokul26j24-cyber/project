@@ -10,6 +10,7 @@ import '../../features/rights/presentation/screens/right_against_exploitation_sc
 import '../../features/rights/presentation/screens/right_to_equality_screen.dart';
 import '../../features/rights/presentation/screens/right_to_freedom_screen.dart';
 import '../../features/rights/presentation/screens/right_to_religion_screen.dart';
+import '../../features/search/presentation/screens/global_search_screen.dart';
 import '../../features/splash/presentation/screens/splash_screen.dart';
 import '../../features/welcome/presentation/screens/welcome_screen.dart';
 
@@ -26,6 +27,7 @@ abstract final class AppRoutes {
   static const String constitutionalRemedies = '/rights/remedies';
   static const String fundamentalDuties = '/duties';
   static const String articles = '/articles';
+  static const String search = '/search';
 
   static Map<String, WidgetBuilder> get routes => {
         splash: (_) => const SplashScreen(),
@@ -40,5 +42,6 @@ abstract final class AppRoutes {
         constitutionalRemedies: (_) => const ConstitutionalRemediesScreen(),
         fundamentalDuties: (_) => const FundamentalDutiesScreen(),
         articles: (_) => const ConstitutionalArticlesScreen(),
+        search: (_) => const GlobalSearchScreen(),
       };
 }

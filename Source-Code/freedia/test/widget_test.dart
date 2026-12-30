@@ -10,6 +10,7 @@ import 'package:freedia/features/rights/presentation/screens/right_against_explo
 import 'package:freedia/features/rights/presentation/screens/right_to_equality_screen.dart';
 import 'package:freedia/features/rights/presentation/screens/right_to_freedom_screen.dart';
 import 'package:freedia/features/rights/presentation/screens/right_to_religion_screen.dart';
+import 'package:freedia/features/search/presentation/screens/global_search_screen.dart';
 import 'package:freedia/shared/widgets/freedia_logo.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -174,6 +175,35 @@ void main() {
       expect(find.text('1 article found'), findsOneWidget);
       expect(find.text('Art. 24'), findsOneWidget);
       expect(find.text('Art. 12'), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'GlobalSearchScreen searches rights, duties, articles, and definitions',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(home: GlobalSearchScreen()),
+      );
+
+      expect(find.text('Search Freedia'), findsOneWidget);
+      expect(find.text('Popular searches'), findsOneWidget);
+
+      // Search for a constitutional writ (Definition)
+      await tester.enterText(find.byType(TextField), 'Habeas Corpus');
+      await tester.pump();
+      expect(find.textContaining('Habeas Corpus'), findsWidgets);
+
+      // Search for a Fundamental Duty
+      await tester.enterText(find.byType(TextField), '51A(g)');
+      await tester.pump();
+      expect(find.text('Protect the Natural Environment'), findsOneWidget);
+
+      // Filter by Article only
+      await tester.enterText(find.byType(TextField), 'Equality');
+      await tester.pump();
+      await tester.tap(find.text('Article').first);
+      await tester.pump();
+      expect(find.text('Equality Before Law'), findsOneWidget);
     },
   );
 }

@@ -110,15 +110,7 @@ class _DashboardTab extends StatefulWidget {
 }
 
 class _DashboardTabState extends State<_DashboardTab> {
-  final TextEditingController _searchController = TextEditingController();
-  String _query = '';
   int _factIndex = 0;
-
-  @override
-  void dispose() {
-    _searchController.dispose();
-    super.dispose();
-  }
 
   void _nextFact() {
     setState(() {
@@ -129,14 +121,7 @@ class _DashboardTabState extends State<_DashboardTab> {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final trimmed = _query.trim().toLowerCase();
-    final filteredRights = trimmed.isEmpty
-        ? HomeSampleData.fundamentalRights
-        : HomeSampleData.fundamentalRights.where((category) {
-            return category.title.toLowerCase().contains(trimmed) ||
-                category.articles.toLowerCase().contains(trimmed) ||
-                category.summary.toLowerCase().contains(trimmed);
-          }).toList();
+    const filteredRights = HomeSampleData.fundamentalRights;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
@@ -177,27 +162,30 @@ class _DashboardTabState extends State<_DashboardTab> {
           ),
           const SizedBox(height: 18),
 
-          // Search bar
-          TextField(
-            controller: _searchController,
-            onChanged: (value) => setState(() => _query = value),
-            textInputAction: TextInputAction.search,
-            decoration: InputDecoration(
-              hintText: 'Search rights, articles, or topics...',
-              prefixIcon: const Icon(Icons.search_rounded, size: 22),
-              suffixIcon: _query.isEmpty
-                  ? null
-                  : IconButton(
-                      onPressed: () {
-                        _searchController.clear();
-                        setState(() => _query = '');
-                      },
-                      icon: const Icon(
-                        Icons.close_rounded,
-                        size: 20,
-                        color: AppColors.textSecondary,
-                      ),
+          // Global search bar trigger
+          RoundedCard(
+            onTap: () => Navigator.of(context).pushNamed(AppRoutes.search),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            borderRadius: 16,
+            child: Row(
+              children: [
+                const Icon(
+                  Icons.search_rounded,
+                  size: 22,
+                  color: AppColors.textSecondary,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    'Search rights, duties, articles, or definitions...',
+                    style: textTheme.bodyMedium?.copyWith(
+                      color: AppColors.textMuted,
                     ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 20),
@@ -218,69 +206,45 @@ class _DashboardTabState extends State<_DashboardTab> {
             onActionTap: widget.onOpenRightsDashboard,
           ),
           const SizedBox(height: 12),
-          if (filteredRights.isEmpty)
-            RoundedCard(
-              padding: const EdgeInsets.all(20),
-              child: Row(
-                children: [
-                  const Icon(
-                    Icons.search_off_rounded,
-                    color: AppColors.textMuted,
-                    size: 22,
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      'No matching rights found for "$_query".',
-                      style: textTheme.bodyMedium,
-                    ),
-                  ),
-                ],
-              ),
-            )
-          else
-            GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: filteredRights.length,
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                mainAxisSpacing: 12,
-                crossAxisSpacing: 12,
-                mainAxisExtent: 152,
-              ),
-              itemBuilder: (context, index) {
-                final category = filteredRights[index];
-                return RightsCategoryCard(
-                  category: category,
-                  onTap: () {
-                    if (category.title == 'Right to Equality') {
-                      Navigator.of(context)
-                          .pushNamed(AppRoutes.rightToEquality);
-                    } else if (category.title == 'Right to Freedom') {
-                      Navigator.of(context)
-                          .pushNamed(AppRoutes.rightToFreedom);
-                    } else if (category.title == 'Against Exploitation') {
-                      Navigator.of(context)
-                          .pushNamed(AppRoutes.rightAgainstExploitation);
-                    } else if (category.title == 'Freedom of Religion') {
-                      Navigator.of(context)
-                          .pushNamed(AppRoutes.rightToReligion);
-                    } else if (category.title == 'Cultural & Educational') {
-                      Navigator.of(context)
-                          .pushNamed(AppRoutes.culturalEducational);
-                    } else if (category.title == 'Constitutional Remedies') {
-                      Navigator.of(context)
-                          .pushNamed(AppRoutes.constitutionalRemedies);
-                    } else {
-                      widget.onAction(
-                        '${category.title} (${category.articles})',
-                      );
-                    }
-                  },
-                );
-              },
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: filteredRights.length,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              mainAxisSpacing: 12,
+              crossAxisSpacing: 12,
+              mainAxisExtent: 152,
             ),
+            itemBuilder: (context, index) {
+              final category = filteredRights[index];
+              return RightsCategoryCard(
+                category: category,
+                onTap: () {
+                  if (category.title == 'Right to Equality') {
+                    Navigator.of(context).pushNamed(AppRoutes.rightToEquality);
+                  } else if (category.title == 'Right to Freedom') {
+                    Navigator.of(context).pushNamed(AppRoutes.rightToFreedom);
+                  } else if (category.title == 'Against Exploitation') {
+                    Navigator.of(context)
+                        .pushNamed(AppRoutes.rightAgainstExploitation);
+                  } else if (category.title == 'Freedom of Religion') {
+                    Navigator.of(context).pushNamed(AppRoutes.rightToReligion);
+                  } else if (category.title == 'Cultural & Educational') {
+                    Navigator.of(context)
+                        .pushNamed(AppRoutes.culturalEducational);
+                  } else if (category.title == 'Constitutional Remedies') {
+                    Navigator.of(context)
+                        .pushNamed(AppRoutes.constitutionalRemedies);
+                  } else {
+                    widget.onAction(
+                      '${category.title} (${category.articles})',
+                    );
+                  }
+                },
+              );
+            },
+          ),
           const SizedBox(height: 26),
 
           // Quick Navigation options
