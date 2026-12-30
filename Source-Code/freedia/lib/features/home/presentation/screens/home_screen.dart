@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../app/routes/app_routes.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../shared/widgets/rounded_card.dart';
 import '../../../../shared/widgets/section_header.dart';
+import '../../../rights/presentation/screens/fundamental_rights_dashboard.dart';
 import '../../data/home_sample_data.dart';
 import '../widgets/daily_fact_card.dart';
 import '../widgets/quick_nav_tile.dart';
@@ -34,12 +36,13 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final pages = [
-      _DashboardTab(onAction: _showFeedback),
-      const _PlaceholderTab(
-        icon: Icons.explore_outlined,
-        title: 'Explore',
-        description: 'Discover simplified legal guides and featured topics.',
+      _DashboardTab(
+        onAction: _showFeedback,
+        onOpenRightsDashboard: () {
+          Navigator.of(context).pushNamed(AppRoutes.rightsDashboard);
+        },
       ),
+      const FundamentalRightsDashboard(embedded: true),
       const _PlaceholderTab(
         icon: Icons.bookmark_border_rounded,
         title: 'Saved',
@@ -94,9 +97,13 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 
 class _DashboardTab extends StatefulWidget {
-  const _DashboardTab({required this.onAction});
+  const _DashboardTab({
+    required this.onAction,
+    required this.onOpenRightsDashboard,
+  });
 
   final ValueChanged<String> onAction;
+  final VoidCallback onOpenRightsDashboard;
 
   @override
   State<_DashboardTab> createState() => _DashboardTabState();
@@ -208,7 +215,7 @@ class _DashboardTabState extends State<_DashboardTab> {
           SectionHeader(
             title: 'Fundamental Rights',
             actionLabel: 'See all',
-            onActionTap: () => widget.onAction('Showing all fundamental rights'),
+            onActionTap: widget.onOpenRightsDashboard,
           ),
           const SizedBox(height: 12),
           if (filteredRights.isEmpty)

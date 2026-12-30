@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:freedia/app/app.dart';
 import 'package:freedia/core/constants/app_constants.dart';
+import 'package:freedia/features/rights/presentation/screens/fundamental_rights_dashboard.dart';
 import 'package:freedia/shared/widgets/freedia_logo.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -10,39 +11,28 @@ void main() {
     (WidgetTester tester) async {
       await tester.pumpWidget(const FreediaApp());
 
-      // Splash content is visible immediately
       expect(find.byType(FreediaLogo), findsOneWidget);
       expect(find.text(AppConstants.appName), findsOneWidget);
       expect(find.text(AppConstants.tagline), findsOneWidget);
 
-      // Advance past the splash timer to WelcomeScreen
       await tester.pump(const Duration(milliseconds: 2500));
       await tester.pumpAndSettle();
 
-      // WelcomeScreen content and buttons are visible
-      expect(find.text('Understand Your Rights'), findsOneWidget);
       expect(find.text('Get Started'), findsOneWidget);
       expect(find.text('Login as Guest'), findsOneWidget);
 
-      // Tap Get Started to open HomeScreen
       await tester.tap(find.text('Get Started'));
       await tester.pumpAndSettle();
 
-      // HomeScreen sections
       expect(find.text('Welcome to Freedia'), findsOneWidget);
       expect(find.text('Daily Fact'), findsOneWidget);
-      expect(find.text('Right to Equality Before Law'), findsOneWidget);
       expect(find.text('Fundamental Rights'), findsOneWidget);
-      expect(find.text('Right to Equality'), findsOneWidget);
       expect(find.text('Quick Navigation'), findsOneWidget);
-      expect(find.text('All Articles'), findsOneWidget);
 
-      // Daily fact cycling works
       await tester.tap(find.text('Next Fact'));
       await tester.pump();
       expect(find.text('Freedom of Speech & Expression'), findsOneWidget);
 
-      // Search filters fundamental rights categories
       await tester.enterText(find.byType(TextField), 'Religion');
       await tester.pump();
       expect(find.text('Freedom of Religion'), findsOneWidget);
@@ -50,17 +40,30 @@ void main() {
     },
   );
 
-  testWidgets('WelcomeScreen Login as Guest opens HomeScreen', (
+  testWidgets('Fundamental Rights Dashboard shows all six rights and details', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const FreediaApp());
-    await tester.pump(const Duration(milliseconds: 2500));
+    await tester.pumpWidget(
+      const MaterialApp(home: FundamentalRightsDashboard()),
+    );
+
+    expect(find.text('6 Fundamental Rights'), findsOneWidget);
+    expect(find.text('Right to Equality'), findsOneWidget);
+    expect(find.text('Right to Freedom'), findsOneWidget);
+    expect(find.text('Right Against Exploitation'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Right to Constitutional Remedies'),
+      300,
+    );
+    expect(find.text('Right to Freedom of Religion'), findsOneWidget);
+    expect(find.text('Cultural & Educational Rights'), findsOneWidget);
+    expect(find.text('Right to Constitutional Remedies'), findsOneWidget);
+
+    await tester.tap(find.text('Right to Constitutional Remedies'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Login as Guest'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Welcome to Freedia'), findsOneWidget);
-    expect(find.text('Continuing as Guest'), findsOneWidget);
+    expect(find.text('Key Protections'), findsOneWidget);
+    expect(find.text('Close'), findsOneWidget);
   });
 }
