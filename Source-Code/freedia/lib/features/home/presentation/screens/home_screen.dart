@@ -260,6 +260,9 @@ class _DashboardTabState extends State<_DashboardTab> {
                     } else if (category.title == 'Right to Freedom') {
                       Navigator.of(context)
                           .pushNamed(AppRoutes.rightToFreedom);
+                    } else if (category.title == 'Against Exploitation') {
+                      Navigator.of(context)
+                          .pushNamed(AppRoutes.rightAgainstExploitation);
                     } else {
                       widget.onAction(
                         '${category.title} (${category.articles})',

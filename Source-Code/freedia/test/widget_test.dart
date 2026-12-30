@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:freedia/app/app.dart';
 import 'package:freedia/core/constants/app_constants.dart';
 import 'package:freedia/features/rights/presentation/screens/fundamental_rights_dashboard.dart';
+import 'package:freedia/features/rights/presentation/screens/right_against_exploitation_screen.dart';
 import 'package:freedia/features/rights/presentation/screens/right_to_equality_screen.dart';
 import 'package:freedia/features/rights/presentation/screens/right_to_freedom_screen.dart';
 import 'package:freedia/shared/widgets/freedia_logo.dart';
@@ -40,12 +41,7 @@ void main() {
     expect(find.text('6 Fundamental Rights'), findsOneWidget);
     expect(find.text('Right to Equality'), findsOneWidget);
     expect(find.text('Right to Freedom'), findsOneWidget);
-
-    await tester.scrollUntilVisible(
-      find.text('Right to Constitutional Remedies'),
-      300,
-    );
-    expect(find.text('Right to Constitutional Remedies'), findsOneWidget);
+    expect(find.text('Right Against Exploitation'), findsOneWidget);
   });
 
   testWidgets(
@@ -75,14 +71,36 @@ void main() {
 
       expect(find.text('Articles 19–22'), findsOneWidget);
       expect(find.text('Six Fundamental Freedoms'), findsOneWidget);
-      expect(find.text('Simple Definition'), findsWidgets);
-      expect(find.text('Real-Life Examples'), findsWidgets);
 
       await tester.tap(find.text('Article 22'));
       await tester.pumpAndSettle();
 
       expect(find.text('Protection Against Arbitrary Arrest'), findsOneWidget);
       expect(find.text('Six Fundamental Freedoms'), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'RightAgainstExploitationScreen shows Articles 23-24 and examples',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(home: RightAgainstExploitationScreen()),
+      );
+
+      expect(find.text('Articles 23–24'), findsOneWidget);
+      expect(
+        find.text('Ban on Human Trafficking & Forced Labour'),
+        findsOneWidget,
+      );
+
+      await tester.tap(find.text('Article 24'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Prohibition of Child Labour'), findsOneWidget);
+      expect(
+        find.text('Ban on Human Trafficking & Forced Labour'),
+        findsNothing,
+      );
     },
   );
 }

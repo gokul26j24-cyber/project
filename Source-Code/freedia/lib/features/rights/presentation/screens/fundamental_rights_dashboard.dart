@@ -212,6 +212,9 @@ class FundamentalRightsDashboard extends StatelessWidget {
                   Navigator.of(context).pushNamed(AppRoutes.rightToEquality);
                 } else if (right.number == '02') {
                   Navigator.of(context).pushNamed(AppRoutes.rightToFreedom);
+                } else if (right.number == '03') {
+                  Navigator.of(context)
+                      .pushNamed(AppRoutes.rightAgainstExploitation);
                 } else {
                   _showDetails(context, right);
                 }
