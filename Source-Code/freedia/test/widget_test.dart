@@ -38,6 +38,11 @@ void main() {
       expect(find.text('Welcome to Freedia'), findsOneWidget);
       expect(find.text('Daily Fact'), findsOneWidget);
       expect(find.text('Fundamental Rights'), findsOneWidget);
+      expect(find.text('Available offline'), findsOneWidget);
+      expect(
+        find.text('Rights, duties, and articles are included in the app.'),
+        findsOneWidget,
+      );
       expect(find.text('Quick Navigation'), findsOneWidget);
     },
   );

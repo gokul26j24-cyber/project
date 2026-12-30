@@ -156,6 +156,36 @@ class _DashboardTabState extends State<_DashboardTab> {
           ),
           const SizedBox(height: 18),
 
+          RoundedCard(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            child: Row(
+              children: [
+                const Icon(
+                  Icons.cloud_off_outlined,
+                  size: 22,
+                  color: AppColors.primary,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Available offline', style: textTheme.titleSmall),
+                      const SizedBox(height: 2),
+                      Text(
+                        'Rights, duties, and articles are included in the app.',
+                        style: textTheme.bodySmall?.copyWith(
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 18),
+
           // Global search bar trigger
           RoundedCard(
             onTap: () => Navigator.of(context).pushNamed(AppRoutes.search),
