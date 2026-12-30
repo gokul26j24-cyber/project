@@ -54,7 +54,7 @@ class _SplashScreenState extends State<SplashScreen>
 
   void _goToHome() {
     if (!mounted) return;
-    Navigator.of(context).pushReplacementNamed(AppRoutes.home);
+    Navigator.of(context).pushReplacementNamed(AppRoutes.welcome);
   }
 
   @override
