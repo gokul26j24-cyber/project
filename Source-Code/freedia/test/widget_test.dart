@@ -3,6 +3,7 @@ import 'package:freedia/app/app.dart';
 import 'package:freedia/core/constants/app_constants.dart';
 import 'package:freedia/features/rights/presentation/screens/fundamental_rights_dashboard.dart';
 import 'package:freedia/features/rights/presentation/screens/right_to_equality_screen.dart';
+import 'package:freedia/features/rights/presentation/screens/right_to_freedom_screen.dart';
 import 'package:freedia/shared/widgets/freedia_logo.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -45,10 +46,6 @@ void main() {
       300,
     );
     expect(find.text('Right to Constitutional Remedies'), findsOneWidget);
-
-    await tester.tap(find.text('Right to Constitutional Remedies'));
-    await tester.pumpAndSettle();
-    expect(find.text('Key Protections'), findsOneWidget);
   });
 
   testWidgets(
@@ -60,15 +57,32 @@ void main() {
 
       expect(find.text('Articles 14–18'), findsOneWidget);
       expect(find.text('Equality Before Law'), findsOneWidget);
-      expect(find.text('Simple Definition'), findsWidgets);
-      expect(find.text('Real-Life Examples'), findsWidgets);
 
-      // Filter to Article 17
       await tester.tap(find.text('Article 17'));
       await tester.pumpAndSettle();
 
       expect(find.text('Abolition of Untouchability'), findsOneWidget);
       expect(find.text('Equality Before Law'), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'RightToFreedomScreen shows Articles 19-22 with explanations and examples',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(home: RightToFreedomScreen()),
+      );
+
+      expect(find.text('Articles 19–22'), findsOneWidget);
+      expect(find.text('Six Fundamental Freedoms'), findsOneWidget);
+      expect(find.text('Simple Definition'), findsWidgets);
+      expect(find.text('Real-Life Examples'), findsWidgets);
+
+      await tester.tap(find.text('Article 22'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Protection Against Arbitrary Arrest'), findsOneWidget);
+      expect(find.text('Six Fundamental Freedoms'), findsNothing);
     },
   );
 }

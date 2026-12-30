@@ -210,6 +210,8 @@ class FundamentalRightsDashboard extends StatelessWidget {
               onTap: () {
                 if (right.number == '01') {
                   Navigator.of(context).pushNamed(AppRoutes.rightToEquality);
+                } else if (right.number == '02') {
+                  Navigator.of(context).pushNamed(AppRoutes.rightToFreedom);
                 } else {
                   _showDetails(context, right);
                 }

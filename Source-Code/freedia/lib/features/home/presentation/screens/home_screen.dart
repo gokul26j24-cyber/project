@@ -257,6 +257,9 @@ class _DashboardTabState extends State<_DashboardTab> {
                     if (category.title == 'Right to Equality') {
                       Navigator.of(context)
                           .pushNamed(AppRoutes.rightToEquality);
+                    } else if (category.title == 'Right to Freedom') {
+                      Navigator.of(context)
+                          .pushNamed(AppRoutes.rightToFreedom);
                     } else {
                       widget.onAction(
                         '${category.title} (${category.articles})',
