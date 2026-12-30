@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/duties/presentation/screens/fundamental_duties_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/rights/presentation/screens/constitutional_remedies_screen.dart';
 import '../../features/rights/presentation/screens/cultural_educational_screen.dart';
@@ -22,6 +23,7 @@ abstract final class AppRoutes {
   static const String rightToReligion = '/rights/religion';
   static const String culturalEducational = '/rights/cultural-educational';
   static const String constitutionalRemedies = '/rights/remedies';
+  static const String fundamentalDuties = '/duties';
 
   static Map<String, WidgetBuilder> get routes => {
         splash: (_) => const SplashScreen(),
@@ -34,5 +36,6 @@ abstract final class AppRoutes {
         rightToReligion: (_) => const RightToReligionScreen(),
         culturalEducational: (_) => const CulturalEducationalScreen(),
         constitutionalRemedies: (_) => const ConstitutionalRemediesScreen(),
+        fundamentalDuties: (_) => const FundamentalDutiesScreen(),
       };
 }

@@ -111,6 +111,11 @@ abstract final class HomeSampleData {
 
   static const List<QuickNavItem> quickNavOptions = [
     QuickNavItem(
+      title: 'Fundamental Duties',
+      subtitle: 'All 11 duties under Article 51A',
+      icon: Icons.task_alt_rounded,
+    ),
+    QuickNavItem(
       title: 'All Articles',
       subtitle: 'Browse simplified legal articles',
       icon: Icons.menu_book_outlined,
@@ -119,11 +124,6 @@ abstract final class HomeSampleData {
       title: 'Legal Help',
       subtitle: 'Helplines & emergency contacts',
       icon: Icons.support_agent_outlined,
-    ),
-    QuickNavItem(
-      title: 'Quiz & Learn',
-      subtitle: 'Test your knowledge in minutes',
-      icon: Icons.quiz_outlined,
     ),
     QuickNavItem(
       title: 'Saved Rights',

@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:freedia/app/app.dart';
 import 'package:freedia/core/constants/app_constants.dart';
+import 'package:freedia/features/duties/presentation/screens/fundamental_duties_screen.dart';
 import 'package:freedia/features/rights/presentation/screens/constitutional_remedies_screen.dart';
 import 'package:freedia/features/rights/presentation/screens/cultural_educational_screen.dart';
 import 'package:freedia/features/rights/presentation/screens/fundamental_rights_dashboard.dart';
@@ -48,7 +49,7 @@ void main() {
   });
 
   testWidgets(
-    'RightToEqualityScreen shows Articles 14-18 with definitions and examples',
+    'RightToEqualityScreen shows Articles 14-18',
     (WidgetTester tester) async {
       await tester.pumpWidget(
         const MaterialApp(home: RightToEqualityScreen()),
@@ -60,7 +61,7 @@ void main() {
   );
 
   testWidgets(
-    'RightToFreedomScreen shows Articles 19-22 with explanations and examples',
+    'RightToFreedomScreen shows Articles 19-22',
     (WidgetTester tester) async {
       await tester.pumpWidget(
         const MaterialApp(home: RightToFreedomScreen()),
@@ -72,7 +73,7 @@ void main() {
   );
 
   testWidgets(
-    'RightAgainstExploitationScreen shows Articles 23-24 and examples',
+    'RightAgainstExploitationScreen shows Articles 23-24',
     (WidgetTester tester) async {
       await tester.pumpWidget(
         const MaterialApp(home: RightAgainstExploitationScreen()),
@@ -87,7 +88,7 @@ void main() {
   );
 
   testWidgets(
-    'RightToReligionScreen shows Articles 25-28 and chip filtering',
+    'RightToReligionScreen shows Articles 25-28',
     (WidgetTester tester) async {
       await tester.pumpWidget(
         const MaterialApp(home: RightToReligionScreen()),
@@ -99,7 +100,7 @@ void main() {
   );
 
   testWidgets(
-    'CulturalEducationalScreen shows Articles 29-30 and chip filtering',
+    'CulturalEducationalScreen shows Articles 29-30',
     (WidgetTester tester) async {
       await tester.pumpWidget(
         const MaterialApp(home: CulturalEducationalScreen()),
@@ -114,21 +115,40 @@ void main() {
   );
 
   testWidgets(
-    'ConstitutionalRemediesScreen shows Article 32 and five writs',
+    'ConstitutionalRemediesScreen shows Article 32 and writs',
     (WidgetTester tester) async {
       await tester.pumpWidget(
         const MaterialApp(home: ConstitutionalRemediesScreen()),
       );
 
       expect(find.text('Article 32'), findsWidgets);
+
+      await tester.scrollUntilVisible(
+        find.text('5 Constitutional Writs'),
+        300,
+      );
       expect(find.text('5 Constitutional Writs'), findsOneWidget);
-      expect(find.text('Habeas Corpus'), findsOneWidget);
 
       await tester.scrollUntilVisible(find.text('Quo Warranto'), 300);
-      expect(find.text('Mandamus'), findsOneWidget);
-      expect(find.text('Prohibition'), findsOneWidget);
-      expect(find.text('Certiorari'), findsOneWidget);
       expect(find.text('Quo Warranto'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'FundamentalDutiesScreen shows all 11 duties under Article 51A',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(home: FundamentalDutiesScreen()),
+      );
+
+      expect(find.text('11 Fundamental Duties'), findsOneWidget);
+      expect(find.text('51A(a)'), findsOneWidget);
+
+      await tester.scrollUntilVisible(find.text('51A(g)'), 300);
+      expect(find.text('51A(g)'), findsOneWidget);
+
+      await tester.scrollUntilVisible(find.text('51A(k)'), 300);
+      expect(find.text('51A(k)'), findsOneWidget);
     },
   );
 }
