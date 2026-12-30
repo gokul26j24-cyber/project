@@ -269,6 +269,9 @@ class _DashboardTabState extends State<_DashboardTab> {
                     } else if (category.title == 'Cultural & Educational') {
                       Navigator.of(context)
                           .pushNamed(AppRoutes.culturalEducational);
+                    } else if (category.title == 'Constitutional Remedies') {
+                      Navigator.of(context)
+                          .pushNamed(AppRoutes.constitutionalRemedies);
                     } else {
                       widget.onAction(
                         '${category.title} (${category.articles})',

@@ -220,6 +220,9 @@ class FundamentalRightsDashboard extends StatelessWidget {
                 } else if (right.number == '05') {
                   Navigator.of(context)
                       .pushNamed(AppRoutes.culturalEducational);
+                } else if (right.number == '06') {
+                  Navigator.of(context)
+                      .pushNamed(AppRoutes.constitutionalRemedies);
                 } else {
                   _showDetails(context, right);
                 }

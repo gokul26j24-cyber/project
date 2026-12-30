@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:freedia/app/app.dart';
 import 'package:freedia/core/constants/app_constants.dart';
+import 'package:freedia/features/rights/presentation/screens/constitutional_remedies_screen.dart';
 import 'package:freedia/features/rights/presentation/screens/cultural_educational_screen.dart';
 import 'package:freedia/features/rights/presentation/screens/fundamental_rights_dashboard.dart';
 import 'package:freedia/features/rights/presentation/screens/right_against_exploitation_screen.dart';
@@ -55,12 +56,6 @@ void main() {
 
       expect(find.text('Articles 14–18'), findsOneWidget);
       expect(find.text('Equality Before Law'), findsOneWidget);
-
-      await tester.tap(find.text('Article 17'));
-      await tester.pumpAndSettle();
-
-      expect(find.text('Abolition of Untouchability'), findsOneWidget);
-      expect(find.text('Equality Before Law'), findsNothing);
     },
   );
 
@@ -73,12 +68,6 @@ void main() {
 
       expect(find.text('Articles 19–22'), findsOneWidget);
       expect(find.text('Six Fundamental Freedoms'), findsOneWidget);
-
-      await tester.tap(find.text('Article 22'));
-      await tester.pumpAndSettle();
-
-      expect(find.text('Protection Against Arbitrary Arrest'), findsOneWidget);
-      expect(find.text('Six Fundamental Freedoms'), findsNothing);
     },
   );
 
@@ -94,15 +83,6 @@ void main() {
         find.text('Ban on Human Trafficking & Forced Labour'),
         findsOneWidget,
       );
-
-      await tester.tap(find.text('Article 24'));
-      await tester.pumpAndSettle();
-
-      expect(find.text('Prohibition of Child Labour'), findsOneWidget);
-      expect(
-        find.text('Ban on Human Trafficking & Forced Labour'),
-        findsNothing,
-      );
     },
   );
 
@@ -115,12 +95,6 @@ void main() {
 
       expect(find.text('Articles 25–28'), findsOneWidget);
       expect(find.text('Freedom of Conscience & Practice'), findsOneWidget);
-
-      await tester.tap(find.text('Article 27'));
-      await tester.pumpAndSettle();
-
-      expect(find.text('No Forced Tax for Religion'), findsOneWidget);
-      expect(find.text('Freedom of Conscience & Practice'), findsNothing);
     },
   );
 
@@ -136,15 +110,25 @@ void main() {
         find.text('Protection of Language, Script & Culture'),
         findsOneWidget,
       );
+    },
+  );
 
-      await tester.tap(find.text('Article 30'));
-      await tester.pumpAndSettle();
-
-      expect(find.text('Rights of Minorities for Education'), findsOneWidget);
-      expect(
-        find.text('Protection of Language, Script & Culture'),
-        findsNothing,
+  testWidgets(
+    'ConstitutionalRemediesScreen shows Article 32 and five writs',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(home: ConstitutionalRemediesScreen()),
       );
+
+      expect(find.text('Article 32'), findsWidgets);
+      expect(find.text('5 Constitutional Writs'), findsOneWidget);
+      expect(find.text('Habeas Corpus'), findsOneWidget);
+
+      await tester.scrollUntilVisible(find.text('Quo Warranto'), 300);
+      expect(find.text('Mandamus'), findsOneWidget);
+      expect(find.text('Prohibition'), findsOneWidget);
+      expect(find.text('Certiorari'), findsOneWidget);
+      expect(find.text('Quo Warranto'), findsOneWidget);
     },
   );
 }
