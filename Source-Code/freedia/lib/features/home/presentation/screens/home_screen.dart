@@ -4,8 +4,10 @@ import '../../../../app/theme/app_colors.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../shared/widgets/rounded_card.dart';
 import '../../../../shared/widgets/section_header.dart';
-import '../widgets/activity_tile.dart';
-import '../widgets/quick_action_card.dart';
+import '../../data/home_sample_data.dart';
+import '../widgets/daily_fact_card.dart';
+import '../widgets/quick_nav_tile.dart';
+import '../widgets/rights_category_card.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -17,10 +19,10 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
 
-  void _showComingSoon(String label) {
+  void _showFeedback(String label) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('$label selected'),
+        content: Text(label),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         backgroundColor: AppColors.primaryDark,
@@ -32,16 +34,16 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final pages = [
-      _DashboardTab(onAction: _showComingSoon),
+      _DashboardTab(onAction: _showFeedback),
       const _PlaceholderTab(
         icon: Icons.explore_outlined,
         title: 'Explore',
-        description: 'Discover new content, tools, and featured updates.',
+        description: 'Discover simplified legal guides and featured topics.',
       ),
       const _PlaceholderTab(
         icon: Icons.bookmark_border_rounded,
         title: 'Saved',
-        description: 'Quickly access your bookmarked items and favorites.',
+        description: 'Quickly access your bookmarked rights and articles.',
       ),
       const _PlaceholderTab(
         icon: Icons.person_outline_rounded,
@@ -91,21 +93,50 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
-class _DashboardTab extends StatelessWidget {
+class _DashboardTab extends StatefulWidget {
   const _DashboardTab({required this.onAction});
 
   final ValueChanged<String> onAction;
 
   @override
+  State<_DashboardTab> createState() => _DashboardTabState();
+}
+
+class _DashboardTabState extends State<_DashboardTab> {
+  final TextEditingController _searchController = TextEditingController();
+  String _query = '';
+  int _factIndex = 0;
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  void _nextFact() {
+    setState(() {
+      _factIndex = (_factIndex + 1) % HomeSampleData.dailyFacts.length;
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final trimmed = _query.trim().toLowerCase();
+    final filteredRights = trimmed.isEmpty
+        ? HomeSampleData.fundamentalRights
+        : HomeSampleData.fundamentalRights.where((category) {
+            return category.title.toLowerCase().contains(trimmed) ||
+                category.articles.toLowerCase().contains(trimmed) ||
+                category.summary.toLowerCase().contains(trimmed);
+          }).toList();
 
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Top header
+          // Welcome message header
           Row(
             children: [
               Expanded(
@@ -113,21 +144,22 @@ class _DashboardTab extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      AppConstants.appName,
+                      'Welcome to ${AppConstants.appName}',
                       style: textTheme.headlineMedium,
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: 3),
                     Text(
-                      'Clean, simple, and ready to explore',
+                      AppConstants.tagline,
                       style: textTheme.bodyMedium,
                     ),
                   ],
                 ),
               ),
+              const SizedBox(width: 12),
               RoundedCard(
                 padding: const EdgeInsets.all(10),
                 borderRadius: 14,
-                onTap: () => onAction('Notifications'),
+                onTap: () => widget.onAction('Notifications opened'),
                 child: const Icon(
                   Icons.notifications_none_rounded,
                   size: 22,
@@ -136,194 +168,107 @@ class _DashboardTab extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 18),
 
           // Search bar
           TextField(
-            decoration: const InputDecoration(
-              hintText: 'Search anything in Freedia...',
-              prefixIcon: Icon(Icons.search_rounded, size: 22),
-            ),
+            controller: _searchController,
+            onChanged: (value) => setState(() => _query = value),
             textInputAction: TextInputAction.search,
-            onSubmitted: (value) {
-              if (value.trim().isNotEmpty) {
-                onAction('Search: ${value.trim()}');
-              }
-            },
+            decoration: InputDecoration(
+              hintText: 'Search rights, articles, or topics...',
+              prefixIcon: const Icon(Icons.search_rounded, size: 22),
+              suffixIcon: _query.isEmpty
+                  ? null
+                  : IconButton(
+                      onPressed: () {
+                        _searchController.clear();
+                        setState(() => _query = '');
+                      },
+                      icon: const Icon(
+                        Icons.close_rounded,
+                        size: 20,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+            ),
           ),
           const SizedBox(height: 20),
 
-          // Featured welcome banner card
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(22),
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [AppColors.primary, AppColors.primaryLight],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              borderRadius: BorderRadius.circular(22),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 5,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.surface.withValues(alpha: 0.18),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: const Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.auto_awesome_rounded,
-                        size: 14,
-                        color: AppColors.surface,
-                      ),
-                      SizedBox(width: 6),
-                      Text(
-                        'Welcome',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.surface,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 14),
-                const Text(
-                  'Welcome to Freedia',
-                  style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.surface,
-                    letterSpacing: -0.3,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  'Start organizing your ideas, exploring updates, and keeping everything in one place.',
-                  style: TextStyle(
-                    fontSize: 14,
-                    height: 1.45,
-                    color: AppColors.surface.withValues(alpha: 0.9),
-                  ),
-                ),
-                const SizedBox(height: 18),
-                ElevatedButton.icon(
-                  onPressed: () => onAction('Get Started'),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.surface,
-                    foregroundColor: AppColors.primary,
-                    elevation: 0,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 18,
-                      vertical: 12,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    textStyle: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  icon: const Icon(Icons.arrow_forward_rounded, size: 18),
-                  label: const Text('Get Started'),
-                ),
-              ],
-            ),
+          // Daily Facts card
+          DailyFactCard(
+            fact: HomeSampleData.dailyFacts[_factIndex],
+            index: _factIndex,
+            total: HomeSampleData.dailyFacts.length,
+            onNext: _nextFact,
           ),
           const SizedBox(height: 26),
 
-          // Quick Actions section
+          // Fundamental Rights categories
           SectionHeader(
-            title: 'Quick Actions',
+            title: 'Fundamental Rights',
             actionLabel: 'See all',
-            onActionTap: () => onAction('All quick actions'),
+            onActionTap: () => widget.onAction('Showing all fundamental rights'),
           ),
           const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                child: QuickActionCard(
-                  icon: Icons.explore_outlined,
-                  title: 'Discover',
-                  subtitle: 'Browse new items',
-                  onTap: () => onAction('Discover'),
-                ),
+          if (filteredRights.isEmpty)
+            RoundedCard(
+              padding: const EdgeInsets.all(20),
+              child: Row(
+                children: [
+                  const Icon(
+                    Icons.search_off_rounded,
+                    color: AppColors.textMuted,
+                    size: 22,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      'No matching rights found for "$_query".',
+                      style: textTheme.bodyMedium,
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: QuickActionCard(
-                  icon: Icons.add_circle_outline_rounded,
-                  title: 'Create',
-                  subtitle: 'Add something new',
-                  onTap: () => onAction('Create'),
-                ),
+            )
+          else
+            GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: filteredRights.length,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                mainAxisSpacing: 12,
+                crossAxisSpacing: 12,
+                mainAxisExtent: 152,
               ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                child: QuickActionCard(
-                  icon: Icons.bookmark_border_rounded,
-                  title: 'Saved',
-                  subtitle: 'Your favorites',
-                  onTap: () => onAction('Saved'),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: QuickActionCard(
-                  icon: Icons.settings_outlined,
-                  title: 'Settings',
-                  subtitle: 'App preferences',
-                  onTap: () => onAction('Settings'),
-                ),
-              ),
-            ],
-          ),
+              itemBuilder: (context, index) {
+                final category = filteredRights[index];
+                return RightsCategoryCard(
+                  category: category,
+                  onTap: () => widget.onAction(
+                    '${category.title} (${category.articles})',
+                  ),
+                );
+              },
+            ),
           const SizedBox(height: 26),
 
-          // Recent Activity section
+          // Quick Navigation options
           SectionHeader(
-            title: 'Recent Activity',
-            actionLabel: 'View all',
-            onActionTap: () => onAction('All activity'),
+            title: 'Quick Navigation',
+            actionLabel: 'More',
+            onActionTap: () => widget.onAction('More navigation options'),
           ),
           const SizedBox(height: 12),
-          ActivityTile(
-            icon: Icons.rocket_launch_outlined,
-            title: 'Project initialized',
-            subtitle: 'Freedia is configured for Android',
-            trailingText: 'Today',
-            onTap: () => onAction('Project initialized'),
-          ),
-          const SizedBox(height: 10),
-          ActivityTile(
-            icon: Icons.palette_outlined,
-            title: 'Modern UI theme applied',
-            subtitle: 'Blue, white, and light grey palette',
-            trailingText: 'Now',
-            onTap: () => onAction('Modern UI theme applied'),
-          ),
-          const SizedBox(height: 10),
-          ActivityTile(
-            icon: Icons.folder_outlined,
-            title: 'Clean folder structure ready',
-            subtitle: 'Feature-first architecture under lib/',
-            trailingText: 'Done',
-            onTap: () => onAction('Clean folder structure ready'),
+          ...HomeSampleData.quickNavOptions.map(
+            (item) => Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: QuickNavTile(
+                item: item,
+                onTap: () => widget.onAction('Opening ${item.title}'),
+              ),
+            ),
           ),
         ],
       ),
