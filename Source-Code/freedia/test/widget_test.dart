@@ -50,7 +50,7 @@ void main() {
   });
 
   testWidgets(
-    'RightToEqualityScreen shows Articles 14-18',
+    'RightToEqualityScreen shows Articles 14-18 and everyday situations',
     (WidgetTester tester) async {
       await tester.pumpWidget(
         const MaterialApp(home: RightToEqualityScreen()),
@@ -58,6 +58,13 @@ void main() {
 
       expect(find.text('Articles 14–18'), findsOneWidget);
       expect(find.text('Equality Before Law'), findsOneWidget);
+
+      await tester.scrollUntilVisible(
+        find.text('In Everyday Life'),
+        400,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text('In Everyday Life'), findsOneWidget);
     },
   );
 

@@ -4,7 +4,9 @@ import '../../../../app/theme/app_colors.dart';
 import '../../../../shared/widgets/rounded_card.dart';
 import '../../../../shared/widgets/section_header.dart';
 import '../../data/constitutional_remedies_data.dart';
+import '../../data/real_life_situations_data.dart';
 import '../widgets/article_lesson_card.dart';
+import '../widgets/real_life_situations_section.dart';
 
 class ConstitutionalRemediesScreen extends StatelessWidget {
   const ConstitutionalRemediesScreen({super.key});
@@ -102,6 +104,10 @@ class ConstitutionalRemediesScreen extends StatelessWidget {
               ),
             ),
 
+            const SizedBox(height: 8),
+            const RealLifeSituationsSection(
+              situations: RealLifeSituationsData.remedies,
+            ),
             const SizedBox(height: 6),
             // Quick recap card
             RoundedCard(

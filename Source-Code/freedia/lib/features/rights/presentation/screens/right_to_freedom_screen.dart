@@ -2,8 +2,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../app/theme/app_colors.dart';
 import '../../../../shared/widgets/rounded_card.dart';
+import '../../data/real_life_situations_data.dart';
 import '../../data/right_to_freedom_data.dart';
 import '../widgets/article_lesson_card.dart';
+import '../widgets/real_life_situations_section.dart';
 
 class RightToFreedomScreen extends StatefulWidget {
   const RightToFreedomScreen({super.key});
@@ -140,6 +142,12 @@ class _RightToFreedomScreenState extends State<RightToFreedomScreen> {
                 child: ArticleLessonCard(lesson: lesson),
               ),
             ),
+
+            const SizedBox(height: 8),
+            const RealLifeSituationsSection(
+              situations: RealLifeSituationsData.freedom,
+            ),
+            const SizedBox(height: 6),
 
             // Quick recap card
             RoundedCard(

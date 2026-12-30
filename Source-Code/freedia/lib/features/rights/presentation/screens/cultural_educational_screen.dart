@@ -3,7 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../shared/widgets/rounded_card.dart';
 import '../../data/cultural_educational_data.dart';
+import '../../data/real_life_situations_data.dart';
 import '../widgets/article_lesson_card.dart';
+import '../widgets/real_life_situations_section.dart';
 
 class CulturalEducationalScreen extends StatefulWidget {
   const CulturalEducationalScreen({super.key});
@@ -141,6 +143,12 @@ class _CulturalEducationalScreenState extends State<CulturalEducationalScreen> {
                 child: ArticleLessonCard(lesson: lesson),
               ),
             ),
+
+            const SizedBox(height: 8),
+            const RealLifeSituationsSection(
+              situations: RealLifeSituationsData.culturalEducational,
+            ),
+            const SizedBox(height: 6),
 
             // Quick recap card
             RoundedCard(
