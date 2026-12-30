@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../app/theme/app_colors.dart';
+import '../../../../core/services/user_progress_service.dart';
 import '../../../../shared/widgets/rounded_card.dart';
 import '../../data/quiz_data.dart';
 
@@ -34,6 +35,10 @@ class _QuizScreenState extends State<QuizScreen> {
 
   void _nextQuestion() {
     if (_currentIndex + 1 >= QuizData.questions.length) {
+      UserProgressService.instance.recordQuizResult(
+        _score,
+        QuizData.questions.length,
+      );
       setState(() => _finished = true);
     } else {
       setState(() {

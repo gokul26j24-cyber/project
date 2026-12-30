@@ -5,6 +5,7 @@ import '../../../../app/theme/app_colors.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../shared/widgets/rounded_card.dart';
 import '../../../../shared/widgets/section_header.dart';
+import '../../../profile/presentation/screens/profile_screen.dart';
 import '../../../rights/presentation/screens/fundamental_rights_dashboard.dart';
 import '../../../saved/presentation/screens/saved_items_screen.dart';
 import '../../data/home_sample_data.dart';
@@ -45,11 +46,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       const FundamentalRightsDashboard(embedded: true),
       const SavedItemsScreen(embedded: true),
-      const _PlaceholderTab(
-        icon: Icons.person_outline_rounded,
-        title: 'Profile',
-        description: 'Manage your account details and app preferences.',
-      ),
+      const ProfileScreen(embedded: true),
     ];
 
     return Scaffold(

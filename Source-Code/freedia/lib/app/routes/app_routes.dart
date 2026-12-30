@@ -4,6 +4,7 @@ import '../../features/articles/presentation/screens/constitutional_articles_scr
 import '../../features/daily_learning/presentation/screens/daily_learning_screen.dart';
 import '../../features/duties/presentation/screens/fundamental_duties_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
+import '../../features/profile/presentation/screens/profile_screen.dart';
 import '../../features/quiz/presentation/screens/quiz_screen.dart';
 import '../../features/saved/presentation/screens/saved_items_screen.dart';
 import '../../features/rights/presentation/screens/constitutional_remedies_screen.dart';
@@ -34,6 +35,7 @@ abstract final class AppRoutes {
   static const String dailyLearning = '/daily-learning';
   static const String quiz = '/quiz';
   static const String savedItems = '/saved';
+  static const String profile = '/profile';
 
   static Map<String, WidgetBuilder> get routes => {
         splash: (_) => const SplashScreen(),
@@ -52,5 +54,6 @@ abstract final class AppRoutes {
         dailyLearning: (_) => const DailyLearningScreen(),
         quiz: (_) => const QuizScreen(),
         savedItems: (_) => const SavedItemsScreen(),
+        profile: (_) => const ProfileScreen(),
       };
 }
