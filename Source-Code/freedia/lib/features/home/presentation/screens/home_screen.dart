@@ -253,9 +253,16 @@ class _DashboardTabState extends State<_DashboardTab> {
                 final category = filteredRights[index];
                 return RightsCategoryCard(
                   category: category,
-                  onTap: () => widget.onAction(
-                    '${category.title} (${category.articles})',
-                  ),
+                  onTap: () {
+                    if (category.title == 'Right to Equality') {
+                      Navigator.of(context)
+                          .pushNamed(AppRoutes.rightToEquality);
+                    } else {
+                      widget.onAction(
+                        '${category.title} (${category.articles})',
+                      );
+                    }
+                  },
                 );
               },
             ),

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../app/routes/app_routes.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../data/fundamental_rights_data.dart';
 import '../widgets/fundamental_right_detail_card.dart';
@@ -206,7 +207,13 @@ class FundamentalRightsDashboard extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 12),
             child: FundamentalRightDetailCard(
               right: right,
-              onTap: () => _showDetails(context, right),
+              onTap: () {
+                if (right.number == '01') {
+                  Navigator.of(context).pushNamed(AppRoutes.rightToEquality);
+                } else {
+                  _showDetails(context, right);
+                }
+              },
             ),
           ),
         ),
